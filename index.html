@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthTech Innovations</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ================= PANTALLA DE INICIO DE SESIÓN ================= -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-card">
+            <div class="login-logo">
+                <span class="logo-icon">✚</span>
+                <h1>HealthTech<span>Innovations</span></h1>
+            </div>
+            <p class="login-subtitle">Plataforma de gestión clínica inteligente</p>
+
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" placeholder="usuario@clinica.com" value="admin@healthtech.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" placeholder="••••••••" value="123456" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
+                <p class="login-hint">Demo académica — los datos son ficticios</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= APLICACIÓN PRINCIPAL ================= -->
+    <div id="app" class="app hidden">
+
+        <!-- Menú lateral -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-icon">✚</span>
+                <span class="sidebar-title">HealthTech</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-section="dashboard"><span class="nav-ico">📊</span> Dashboard</li>
+                    <li class="nav-item" data-section="pacientes"><span class="nav-ico">🧑‍⚕️</span> Pacientes</li>
+                    <li class="nav-item" data-section="monitoreo"><span class="nav-ico">💓</span> Monitoreo</li>
+                    <li class="nav-item" data-section="citas"><span class="nav-ico">📅</span> Citas</li>
+                    <li class="nav-item" data-section="personal"><span class="nav-ico">👥</span> Personal</li>
+                    <li class="nav-item" data-section="automatizacion"><span class="nav-ico">⚙️</span> Automatización</li>
+                    <li class="nav-item" data-section="reportes"><span class="nav-ico">📈</span> Reportes</li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="btn btn-ghost btn-block">Cerrar sesión</button>
+            </div>
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="main">
+            <!-- Barra superior -->
+            <header class="topbar">
+                <button id="menu-toggle" class="menu-toggle">☰</button>
+                <h2 id="section-title">Dashboard</h2>
+                <div class="topbar-user">
+                    <span class="user-name">Dr. Admin</span>
+                    <span class="user-avatar">DA</span>
+                </div>
+            </header>
+
+            <div class="content">
+
+                <!-- ===== DASHBOARD ===== -->
+                <section id="dashboard" class="section active">
+                    <div class="cards-grid">
+                        <div class="stat-card stat-blue">
+                            <div class="stat-icon">🧑‍⚕️</div>
+                            <div class="stat-info">
+                                <span class="stat-value">1.248</span>
+                                <span class="stat-label">Pacientes registrados</span>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-green">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-info">
+                                <span class="stat-value">37</span>
+                                <span class="stat-label">Citas del día</span>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-blue">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <span class="stat-value">54</span>
+                                <span class="stat-label">Personal activo</span>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-alert">
+                            <div class="stat-icon">⚠️</div>
+                            <div class="stat-info">
+                                <span class="stat-value">6</span>
+                                <span class="stat-label">Alertas pendientes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-row">
+                        <!-- Gráfico simple (barras hechas con CSS) -->
+                        <div class="panel">
+                            <h3 class="panel-title">Citas atendidas por día</h3>
+                            <div class="chart" id="chart">
+                                <!-- Barras generadas por JavaScript -->
+                            </div>
+                            <div class="chart-labels">
+                                <span>Lun</span><span>Mar</span><span>Mié</span>
+                                <span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+                            </div>
+                        </div>
+
+                        <!-- Actividad reciente -->
+                        <div class="panel">
+                            <h3 class="panel-title">Actividad reciente</h3>
+                            <ul class="activity-list" id="activity-list">
+                                <!-- Generada por JavaScript -->
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== PACIENTES ===== -->
+                <section id="pacientes" class="section">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <h3 class="panel-title">Listado de pacientes</h3>
+                            <input type="text" id="search-pacientes" class="search-input" placeholder="🔍 Buscar paciente...">
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Edad</th>
+                                        <th>Estado</th>
+                                        <th>Médico asignado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pacientes-body">
+                                    <!-- Generado por JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== MONITOREO ===== -->
+                <section id="monitoreo" class="section">
+                    <div class="cards-grid" id="monitoreo-grid">
+                        <!-- Generado por JavaScript -->
+                    </div>
+                </section>
+
+                <!-- ===== CITAS ===== -->
+                <section id="citas" class="section">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <h3 class="panel-title">Citas médicas</h3>
+                            <button class="btn btn-green" onclick="agendarCita()">+ Agendar cita</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Paciente</th>
+                                        <th>Médico</th>
+                                        <th>Fecha</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="citas-body">
+                                    <!-- Generado por JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== PERSONAL ===== -->
+                <section id="personal" class="section">
+                    <div class="panel">
+                        <h3 class="panel-title">Personal médico</h3>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Cargo</th>
+                                        <th>Turno</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="personal-body">
+                                    <!-- Generado por JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== AUTOMATIZACIÓN ===== -->
+                <section id="automatizacion" class="section">
+                    <div class="cards-grid" id="automatizacion-grid">
+                        <!-- Generado por JavaScript -->
+                    </div>
+                </section>
+
+                <!-- ===== REPORTES ===== -->
+                <section id="reportes" class="section">
+                    <div class="cards-grid">
+                        <div class="stat-card stat-blue">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-info">
+                                <span class="stat-value">892</span>
+                                <span class="stat-label">Pacientes atendidos</span>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-green">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-info">
+                                <span class="stat-value">765</span>
+                                <span class="stat-label">Citas completadas</span>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-blue">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-info">
+                                <span class="stat-value">23 min</span>
+                                <span class="stat-label">Tiempo promedio de atención</span>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-green">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-info">
+                                <span class="stat-value">94%</span>
+                                <span class="stat-label">Rendimiento del personal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3 class="panel-title">Rendimiento del personal por área</h3>
+                        <div id="reportes-bars">
+                            <!-- Generado por JavaScript -->
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
